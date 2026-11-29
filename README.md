@@ -6,6 +6,8 @@
 
 Sortes is a randomness house that any QoreChain app plugs into, shipped with **Sortes Lots**, an NFT collection whose traits nobody can rig, not even its creator. Built for *Build Before Q-Day* (Post-Quantum dApp category) on `qorechain-diana`, EVM chain ID 9800.
 
+**Live:** [sortes-live.vercel.app](https://sortes-live.vercel.app) · **Video:** [youtu.be/vOf9tCTyJ74](https://youtu.be/vOf9tCTyJ74)
+
 **Audit:** two-stage QCAI audit (EVM/Solidity setting). Reports in [`docs/audit/`](docs/audit/); every Stage 1 finding and the post-quantum design are answered in [`docs/AUDIT.md`](docs/AUDIT.md).
 
 ## Judge it in 5 minutes
