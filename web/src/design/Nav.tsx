@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavView } from "./views/NavView";
 import { WalletMenu } from "@/components/WalletMenu";
+import { THEME_EVENT } from "@/lib/theme";
 
 export interface NavProps {
   active?: string;
@@ -23,9 +24,17 @@ export function Nav(p: NavProps) {
   const [openState, setOpen] = useState(false);
   const [hid, setHid] = useState(false);
   const openRef = useRef(false);
-  const dark = on(p.dark);
+  const [htmlDark, setHtmlDark] = useState(on(p.dark));
+  const dark = htmlDark;
   const open = on(p.menuOpen) || openState;
   openRef.current = open;
+
+  useEffect(() => {
+    const sync = () => setHtmlDark(document.documentElement.dataset.theme === "dark");
+    sync();
+    window.addEventListener(THEME_EVENT, sync);
+    return () => window.removeEventListener(THEME_EVENT, sync);
+  }, []);
 
   useEffect(() => {
     let last = window.scrollY;

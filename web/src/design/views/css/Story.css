@@ -1,10 +1,12 @@
 .pg-Story a{color:inherit}
 .pg-Story .lab{font-family:'Manrope',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
 .pg-Story .st{position:relative;width:100%;overflow:hidden;container-type:inline-size;background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif}
-.pg-Story .light{--bg:#ece6db;--bg2:#ece6db;--stage:transparent;--ink:#16110d;--mut:#5e554a;--lab:#6f6558;--card:#f7f2e9;--cardb:rgba(22,17,13,.09);--well:#efe8dc;--line:rgba(22,17,13,.08);--acc:#a3401d;--acc2:#e0703f;--wm:rgba(22,17,13,.05);--pill:#f7f2e9;--veil:236,230,219;--btnInk:#f7f2e9}
-.pg-Story .dark{--bg:#111112;--bg2:#111112;--stage:transparent;--ink:#f2f0eb;--mut:#b4b2ad;--lab:#93918c;--card:#19191b;--cardb:rgba(255,255,255,.1);--well:#212124;--line:rgba(255,255,255,.09);--acc:#e0703f;--acc2:#e0703f;--wm:rgba(255,255,255,.04);--pill:#19191b;--veil:17,17,18;--btnInk:#111112}
-.pg-Story .seq{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:78% 48%;display:block;pointer-events:none;transform:scale(.9) translateZ(0);transform-origin:78% 52%;backface-visibility:hidden;filter:none}
+.pg-Story .seq{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;display:block;pointer-events:none;transform:scale(.9);transform-origin:78% 52%;background:transparent}
 .pg-Story .veil{position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 30%,transparent 52%)}
+html[data-theme="dark"] .pg-Story .veil{background:
+  radial-gradient(ellipse 58% 72% at 74% 48%, transparent 0%, transparent 42%, var(--bg) 78%),
+  linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 34%,transparent 58%)}
+html[data-theme="dark"] .pg-Story .st > svg{opacity:0}
 .pg-Story .pb{transition:transform .2s,filter .2s}.pg-Story .pb:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .pg-Story .ob{transition:background .2s,color .2s}.pg-Story .ob:hover{background:var(--ink)!important;color:var(--bg)!important}
 .pg-Story .hero{position:absolute;left:5.5%;top:0;bottom:0;width:42%;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:2}
@@ -72,3 +74,8 @@
 }
 /* Tablets: the step rail is centred, so the scroll cue would run into it. */
 @container (max-width: 1000px){.pg-Story .cue{display:none}}
+/* Everything that fades or moves with scroll gets its own compositor layer, so changing its
+   opacity or transform never repaints the full-screen stage. */
+.pg-Story .hero,.pg-Story .slot,.pg-Story .cap,.pg-Story .lotcard,.pg-Story .dr1,.pg-Story .dr2,.pg-Story .sk,.pg-Story .cue{will-change:transform,opacity}
+/* Looping decorations only run while they can be seen (Story toggles data-cue / data-end). */
+.pg-Story .st:not([data-cue]) .cue i,.pg-Story .st:not([data-end]) .tick{animation-play-state:paused}
