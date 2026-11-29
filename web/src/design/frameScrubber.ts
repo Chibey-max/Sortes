@@ -26,7 +26,6 @@ export class FrameScrubber {
   private ahead: number;
   private ox: number;
   private oy: number;
-  private punched = new Map<number, HTMLCanvasElement>();
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -101,7 +100,6 @@ export class FrameScrubber {
     for (const im of this.loading.values()) im.src = "";
     this.loading.clear();
     this.ready.clear();
-    this.punched.clear();
   }
 
   private present() {
@@ -121,42 +119,17 @@ export class FrameScrubber {
   private paintBg() {
     const ctx = this.ctx;
     if (!ctx) return;
-    ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-  }
-
-  /** Frames are a 3D render on black. Knock the black out so the canvas is not a visible box. */
-  private keyed(n: number, im: HTMLImageElement): HTMLCanvasElement {
-    let c = this.punched.get(n);
-    if (c) {
-      this.punched.delete(n);
-      this.punched.set(n, c);
-      return c;
-    }
-    c = document.createElement("canvas");
-    c.width = im.naturalWidth;
-    c.height = im.naturalHeight;
-    const x = c.getContext("2d")!;
-    x.drawImage(im, 0, 0);
-    const img = x.getImageData(0, 0, c.width, c.height);
-    const d = img.data;
-    for (let i = 0; i < d.length; i += 4) {
-      const l = d[i] + d[i + 1] + d[i + 2];
-      if (l < 30) d[i + 3] = 0;
-      else if (l < 78) d[i + 3] = (d[i + 3] * (l - 30) / 48) | 0;
-    }
-    x.putImageData(img, 0, 0);
-    this.punched.set(n, c);
-    if (this.punched.size > 16) this.punched.delete(this.punched.keys().next().value!);
-    return c;
+    const host = this.canvas.parentElement;
+    ctx.fillStyle = (host && getComputedStyle(host).backgroundColor) || "#ece6db";
+    ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
   private blit(n: number) {
     const im = this.ready.get(n);
     const ctx = this.ctx;
     if (!im || !ctx || !im.naturalWidth) return;
-    const src = this.keyed(n, im);
     const cw = this.canvas.width, ch = this.canvas.height;
-    const iw = src.width, ih = src.height;
+    const iw = im.naturalWidth, ih = im.naturalHeight;
     const ir = iw / ih, cr = cw / ch;
     let dw: number, dh: number, dx: number, dy: number;
     if (ir > cr) { dh = ch; dw = ch * ir; dx = -(dw - cw) * this.ox; dy = 0; }
@@ -164,7 +137,7 @@ export class FrameScrubber {
     this.paintBg();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(src, dx, dy, dw, dh);
+    ctx.drawImage(im, dx, dy, dw, dh);
     this.shown = n;
   }
 

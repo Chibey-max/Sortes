@@ -6,7 +6,7 @@
 html[data-theme="dark"] .pg-Story .veil{background:
   radial-gradient(ellipse 58% 72% at 74% 48%, transparent 0%, transparent 42%, var(--bg) 78%),
   linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 34%,transparent 58%)}
-html[data-theme="dark"] .pg-Story .st > svg{opacity:0}
+.pg-Story .st > svg{opacity:0}
 .pg-Story .pb{transition:transform .2s,filter .2s}.pg-Story .pb:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .pg-Story .ob{transition:background .2s,color .2s}.pg-Story .ob:hover{background:var(--ink)!important;color:var(--bg)!important}
 .pg-Story .hero{position:absolute;left:5.5%;top:0;bottom:0;width:42%;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:2}
